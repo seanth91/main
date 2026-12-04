@@ -87,57 +87,36 @@
 		<div style="text-align: center;">
 							<img src="images/FinalProject1.jpg">
 		</div>
-		
-        You can confirm the filter is applied by seeing the filter symbol in the header row next to 'Code'. We can now close the dataset by navigating to the top right > File > Close & Apply.
-        <div style="text-align: center;">
-							<img src="images/tutorial5.png">
-				</div>
-        To populate the dashboard, we can select visualizations from the menu on the right hand side of the screen. We can start with a basic bar chart, select the first button in the list to create the object.
-        <div style="text-align: center;">
-							<img src="images/tutorial6.png">
-				</div>
-        To create a basic visualization, drag columns from the list on the righthand side of your screen into the appropriate locations for the graph. For this example, drag 'Entity' (The country name) to the y-axis, and 'Total energy suuply' to the x-axis. This will populate a basic bar chart for energy supply x country since the data started being collected.
-        We will add a filter to target specific years shortly.
-        <div style="text-align: center;">
-							<img src="images/tutorial7.png">
-				</div>
-        Click anywhere in your report view outside of the chart to 'click off' of it, so you can add another visualization. For the next visualization, we'll add a map. Select 'Filled Map' from the visualization list to add another viz to your dashboard. During this step, I received an error that maps were disabled until a security setting was enabled, if you receive
-        this as well you can resolve the issue by navigating to File > Options and Settings > Options > Security > Enable 'Use Map and Filled Map Visuals'.
-        <div style="text-align: center;">
-							<img src="images/tutorial8.png">
-				</div>
-        To populate the map, drag 'Code' (Country Code) to the location field. Drag 'Total Energy Supply' to the tooltip field to enable the ability to hover countries and see the numeric value for total energy use. 
-        <div style="text-align: center;">
-							<img src="images/tutorial9.png">
-				</div>
-        The map should largely appear as a bunch of blue countries, we need to select a color gradient to illustrate the differences in energy x country. Click the map to ensure it's 'active', then on the lefthand toolbar, select the visual formatting button. Under Visual > Fill Colors > Colors, select the 'fX' button.
-        </br> 
+        Compared to the dashboard of my sketch, I decided the heatmap should be the center of the dashboard, and the largest visualization element, as it was the primary ask from my client. To the right of this, I added a treemap of student occupancy x room, with the goal of course schedulers being able to identify the most heavily booked rooms at a quick glance. To the top left, 
+		I added a series of filters based on my client's requirements, including student demographics, physical buildings, and a date selector to view a specific school week. Beneath those filters, a GIS map highlights the 5 main buildings with courses around campus, with their student density for the selected timeframe. Beneath that, a chart shows a quick-glance view of 
+		all courses offered within the selected timeframe, with their individual student counts. Overall this layout includes some significant changes from my primary sketch, the first being the focus on the heatmap as previously mentioned. Additionally, compared to my initial sketch I decided to remove the bar graph of 'Peak Timeslots Booked' and the pie chart of building density, 
+		instead adding the class/section data feed instead. I had designed the bar graph but during a client meeting, agreed that it wasn't terribly useful for practical business use. I didn't end up building the pie chart at any point, largely for the same reasoning	in that it felt like an unnessecary use of the dashboard screen space.
         </br>
-        Switch the Format Style to gradient, then switch the field to be based on total energy supply. Adjust the gradient colors to two colors of your preference, then press OK to save your selection.
-        <div style="text-align: center;">
-							<img src="images/tutorial10.png">
+		</br>
+		The user has two primary methods of interacting with the dashboard, the first (and more obvious) being the use of the filters in the top right. By adjusting the parameters of these filters, all 4 visualizations will dynamically update to reflect the building(s)/student(s), as shown in this screenshot:
+		<div style="text-align: center;">
+							<img src="images/FinalProject2.jpg">
 				</div>
-        Click out of all visualizations, then click the line chart visualization to add one more graph. Populate it by dragging year to the x-axis, total energy to the y-axis (Changing the aggregate to average instead of sum), and entity to the legend. It will look like spaghetti, but we will add filters in the next step.
+		</br>
+		Based on the filters selected, only Graduate students from the College of Health Sciences are shown on the dashboard. Drilldowns like this are intended to be useful for stakeholders looking for the student density throughout the week for their particular college, major, or otherwise. In this example screenshot, a course scheduler seeking to add a course for this 
+		student demographic might see that Monday/Wednesday from 12:30 - 1:30 is available, and add a course accordingly.
+		</br> 
+		</br>
+		The second method of interacting with the dashboard is by clicking within the heatmap itself. Each individual crosstab of Day x Timeslot, along with the values on the axises themselves, are selectable and will filter the other elements to target that specific timeframe. An example can be seen here:
         <div style="text-align: center;">
-							<img src="images/tutorial11.png">
-				</div>
-        Leave some open space for filter buttons to be added, but move/resize your data visualizations to your liking. As a check-in example, mine currently looks like this
-        <div style="text-align: center;">
-							<img src="images/tutorial12.png">
-				</div>
-        We will now add some slicers that will apply filters to all the elements we've created. Start by adding a normal slicer from the visualization menu. Drag 'Year' into the field to automatically create a filter which will display all energy use between a start and end year.
-        <div style="text-align: center;">
-							<img src="images/tutorial13.png">
-        </div>
-        Then, create a button slicer, dragging 'Entity' to the value field to create some buttons you can select to filter countries. You can Ctrl+Click to select multiple countries, populating the other visualizations with your selection.
-        <div style="text-align: center;">
-							<img src="images/tutorial14.png">
-        </div>
-        Finally, rearrange your elements to your liking. Personally, on the button slicer I navigated to visual settings > multi-button layout to allow for more rows/columns on my screen. I also switched the aggregate on the bar graph to average use x country, rather than a sum, but this was just personal preference while playing around. My final dashboard looks like this:
-        <div style="text-align: center;">
-							<img src="images/tutorial15.png">
-        </div>
-        At this point, the tutorial is effectively complete, and you should hopefully know how to do some basic data clean-up and visualization building with PowerBI. There isn't a great method I'm aware of for publishing your dashboard publicly (unlike other tools like Tableau that have the free/public option), but you can save dashboards for local use.
+							<img src="images/FinalProject3.jpg">
+		</div>
+        In this example, the user has selected Friday at 12:00 PM, where 378 students have scheduled courses on this day. The visualizations dynamically update to reflect this targeted population, allowing for a quick-glance view for that timeframe. The user might observe here that Nursing appears to dominate the majority of these Friday classes, with most of their courses 
+		being held in the William S. White Building.
+		</br>
+		</br>
+		Upon presenting the final dashboard to my client, they were extremely pleased with the final result. While this may yet be a work-in-progress depending on the feedback received by other stakeholders, my client felt this was a strong first step to entice other users towards adopting the dashboard. When compared against the requirements spec drafted in an earlier phase, 
+		all 'Must Have' and 'Should Have' elements were met with this dashboard. Potential 'Could Haves' that were not met at this time include additional filters as determined by other users, and additional physical room insights such as rooms that can be recorded, or rooms that are seminar style versus classroom style. The dashboard is published live on the UM-Flint Tableau 
+		instance, and I believe will be recommended to additional users for review shortly after the time of this writing.
+		</br>
+		</br>
+		This project was an engaging one, and I appreciate the initiative from our professor Dr. Steve Wilson for encouraging us to build something usable by clients, rather than a basic skills expression with no further application. I'd also like to thank my client / manager Jon Davidson for his enthusastic engagement with this process, as the feedback he provided was invaluable 
+		in designing this dashboard. With any luck (and perhaps some further refinement), it will see strong use by the administrative staff here at UM-Flint.
 	</figcaption>
 
 								</p>
